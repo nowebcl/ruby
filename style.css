@@ -416,13 +416,11 @@ ul {
   object-fit: cover;
   object-position: top center;
   display: block;
-  filter: blur(8px) brightness(0.85); /* Blurred photo */
-  transform: scale(1.05); /* Avoid blur boundary edges */
   transition: transform 0.5s ease;
 }
 
 .about-me-photo-wrapper:hover .about-me-photo {
-  transform: scale(1.08);
+  transform: scale(1.03);
 }
 
 .photo-reference-overlay {
@@ -812,13 +810,11 @@ ul {
   object-fit: cover;
   object-position: top center;
   display: block;
-  filter: blur(6px) brightness(0.88);
-  transform: scale(1.05);
   transition: transform 0.5s ease;
 }
 
 .contact-photo-wrapper:hover .contact-photo {
-  transform: scale(1.08);
+  transform: scale(1.03);
 }
 
 .contact-agent-name {
