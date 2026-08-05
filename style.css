@@ -623,8 +623,9 @@ ul {
    ========================================= */
 .realty-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 380px));
   gap: 1.8rem;
+  justify-content: center;
 }
 
 .realty-card {
@@ -635,6 +636,9 @@ ul {
   transition: var(--transition);
   position: relative;
   border: 1px solid rgba(0,0,0,0.06);
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
 }
 
 .realty-card:hover {
