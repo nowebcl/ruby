@@ -180,6 +180,19 @@
                 </div>
               </div>
 
+              <!-- Galería de Imágenes (Máximo 5) -->
+              <div class="form-group span-2">
+                <label for="prop-gallery-files"><i class="fas fa-images"></i> Galería de Imágenes (Máximo 5 imágenes)</label>
+                <div class="file-upload-box gallery-upload-box">
+                  <input type="file" id="prop-gallery-files" class="file-upload-input" accept="image/*" multiple />
+                  <div class="file-upload-content" id="gallery-preview-container">
+                    <i class="fas fa-images file-upload-icon"></i>
+                    <span class="file-upload-text" id="gallery-upload-label">Subir imágenes para galería (Máximo 5)</span>
+                  </div>
+                </div>
+                <small class="form-help-text"><i class="fas fa-info-circle"></i> Puedes seleccionar hasta 5 fotos adicionales para el slider deslizante.</small>
+              </div>
+
               <input type="hidden" id="editing-property-id" value="" />
 
               <div id="add-property-msg" class="span-2 admin-status-msg"></div>

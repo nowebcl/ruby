@@ -8,6 +8,7 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         panel: resolve(import.meta.dirname, 'panel.html'),
         admin: resolve(import.meta.dirname, 'admin.html'),
+        propiedad: resolve(import.meta.dirname, 'propiedad.html'),
       },
     },
   },

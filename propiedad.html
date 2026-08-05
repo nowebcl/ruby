@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle de Propiedad | Ruby Figueroa Realty</title>
+  <meta name="description" content="Ver detalles completos de la propiedad en Ruby Figueroa Realty." />
+  
+  <!-- Google Fonts & FontAwesome -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="propiedad-page-body">
+
+  <!-- Header / Navigation -->
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container container">
+      <div class="nav-brand">
+        <a href="/" class="brand-logo-link">
+          <picture>
+            <source srcset="/logonegro.webp" type="image/webp" />
+            <img src="/logonegro.png" alt="RF Logo" class="brand-logo" width="160" height="40" />
+          </picture>
+        </a>
+      </div>
+      
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="/" class="nav-link">Inicio</a></li>
+        <li><a href="/#sobre-mi" class="nav-link">Sobre Mí</a></li>
+        <li><a href="/#propiedades" class="nav-link">Propiedades</a></li>
+        <li><a href="/#contacto" class="btn btn-primary">Contactar</a></li>
+      </ul>
+
+      <div class="mobile-toggle" id="mobile-toggle">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Property Content -->
+  <main class="propiedad-detail-main container section-padding" style="margin-top: 80px;">
+    <!-- Navigation Back Link -->
+    <div class="propiedad-back-row">
+      <a href="/#propiedades" class="btn-back-link"><i class="fas fa-arrow-left"></i> Volver a Propiedades</a>
+    </div>
+
+    <!-- Container for dynamic property loading -->
+    <div id="propiedad-content-container">
+      <div class="loading-spinner" style="padding: 4rem; text-align: center;">
+        <i class="fas fa-spinner fa-spin fa-2x"></i>
+        <p style="margin-top: 1rem; color: #64748b;">Cargando información de la propiedad...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sticky Contact Bar for Mobile -->
+  <div class="mobile-sticky-contact-bar" id="mobile-sticky-bar" style="display: none;">
+    <a href="#" id="mobile-wa-btn" target="_blank" class="btn btn-whatsapp-sticky">
+      <i class="fab fa-whatsapp"></i> Consultar por WhatsApp
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <picture>
+            <source srcset="/logo.webp" type="image/webp" />
+            <img src="/logo.png" alt="RF Logo" class="footer-logo" width="140" height="35" loading="lazy" />
+          </picture>
+          <div class="footer-tagline">R E A L T Y</div>
+          <p>Asesoría inmobiliaria de lujo personalizada en Chile.</p>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/#sobre-mi">Sobre Mí</a></li>
+            <li><a href="/#propiedades">Propiedades</a></li>
+            <li><a href="/#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h4>Contacto Directo</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Santiago, Chile</p>
+          <p><i class="fab fa-whatsapp"></i> +56 9 9847 5174</p>
+          <p><i class="fab fa-instagram"></i> @RubyFigueroaPropiedades</p>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ruby Figueroa Realty. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/propiedad.js"></script>
+</body>
+</html>

@@ -185,30 +185,32 @@ export async function renderRealty() {
   
   propertiesList.forEach(prop => {
     html += `
-      <div class="realty-card">
-        <div class="realty-img-wrapper">
-          <div class="realty-badge ${prop.badgeClass || ''}">${prop.status}</div>
-          <img src="${prop.image}" alt="${prop.title}" class="realty-img" loading="lazy" />
-          <div class="realty-price">${prop.price}</div>
-        </div>
-        <div class="realty-content">
-          <h3 class="realty-title">${prop.title}</h3>
-          <div class="realty-location">
-            <i class="fas fa-map-marker-alt"></i> ${prop.location}
+      <a href="/propiedad.html?id=${prop.id}" class="realty-card-link">
+        <div class="realty-card">
+          <div class="realty-img-wrapper">
+            <div class="realty-badge ${prop.badgeClass || ''}">${prop.status}</div>
+            <img src="${prop.image}" alt="${prop.title}" class="realty-img" loading="lazy" />
+            <div class="realty-price">${prop.price}</div>
           </div>
-          <div class="realty-features">
-            <div class="feature">
-              <i class="fas fa-bed"></i> ${prop.beds} Hab
+          <div class="realty-content">
+            <h3 class="realty-title">${prop.title}</h3>
+            <div class="realty-location">
+              <i class="fas fa-map-marker-alt"></i> ${prop.location}
             </div>
-            <div class="feature">
-              <i class="fas fa-bath"></i> ${prop.baths} Baños
-            </div>
-            <div class="feature">
-              <i class="fas fa-vector-square"></i> ${prop.area}
+            <div class="realty-features">
+              <div class="feature">
+                <i class="fas fa-bed"></i> ${prop.beds} Hab
+              </div>
+              <div class="feature">
+                <i class="fas fa-bath"></i> ${prop.baths} Baños
+              </div>
+              <div class="feature">
+                <i class="fas fa-vector-square"></i> ${prop.area}
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </a>
     `;
   });
   

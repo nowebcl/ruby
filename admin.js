@@ -158,13 +158,45 @@ function setupImageUploadPreview() {
       }
     });
   }
+
+  // Galería adicional (Máximo 5 imágenes)
+  const galleryInput = document.getElementById('prop-gallery-files');
+  const galleryContainer = document.getElementById('gallery-preview-container');
+
+  if (galleryInput) {
+    galleryInput.addEventListener('change', (e) => {
+      let files = Array.from(e.target.files);
+      if (files.length > 5) {
+        alert('Solo se pueden subir hasta 5 imágenes adicionales para la galería. Se considerarán las primeras 5.');
+        files = files.slice(0, 5);
+      }
+
+      if (files.length > 0 && galleryContainer) {
+        galleryContainer.innerHTML = '<div style="display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center; padding: 0.5rem;"></div>';
+        const innerDiv = galleryContainer.querySelector('div');
+
+        files.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const thumb = document.createElement('img');
+            thumb.src = ev.target.result;
+            thumb.style.cssText = 'width:55px; height:55px; border-radius:6px; object-fit:cover; border:2px solid #10b981;';
+            innerDiv.appendChild(thumb);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+    });
+  }
 }
 
 // 5. Crear o Modificar Propiedad
 function setupPropertyForm() {
   const propertyForm = document.getElementById('add-property-form');
   const fileInput = document.getElementById('prop-image-file');
+  const galleryInput = document.getElementById('prop-gallery-files');
   const uploadContainer = document.getElementById('upload-preview-container');
+  const galleryContainer = document.getElementById('gallery-preview-container');
   const cancelEditBtn = document.getElementById('cancel-edit-btn');
 
   if (cancelEditBtn) {
@@ -184,7 +216,7 @@ function setupPropertyForm() {
       submitBtn.disabled = true;
       submitBtn.innerHTML = editingId 
         ? '<i class="fas fa-spinner fa-spin"></i> Guardando cambios...'
-        : '<i class="fas fa-spinner fa-spin"></i> Subiendo foto y publicando...';
+        : '<i class="fas fa-spinner fa-spin"></i> Subiendo imágenes y publicando...';
       msg.textContent = '';
 
       try {
@@ -226,6 +258,8 @@ function setupPropertyForm() {
           }
         }
 
+        let targetPropId = editingId;
+
         if (editingId) {
           // MODIFICAR
           const updatePayload = {
@@ -262,7 +296,7 @@ function setupPropertyForm() {
             cover_image = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=75';
           }
 
-          const { error } = await supabase.from('properties').insert([{
+          const { data: newProps, error } = await supabase.from('properties').insert([{
             code,
             title,
             operation,
@@ -276,9 +310,12 @@ function setupPropertyForm() {
             cover_image,
             status: 'activa',
             is_featured: true
-          }]);
+          }]).select();
 
           if (error) throw error;
+          if (newProps && newProps.length > 0) {
+            targetPropId = newProps[0].id;
+          }
 
           msg.textContent = '¡Propiedad publicada con éxito!';
           msg.style.color = '#10b981';
@@ -288,6 +325,55 @@ function setupPropertyForm() {
             uploadContainer.innerHTML = `
               <i class="fas fa-image file-upload-icon"></i>
               <span class="file-upload-text" id="file-upload-label">Haz clic o arrastra una foto aquí</span>
+            `;
+          }
+        }
+
+        // Subir galería adicional (máximo 5 imágenes)
+        if (targetPropId && galleryInput && galleryInput.files.length > 0) {
+          const gFiles = Array.from(galleryInput.files).slice(0, 5);
+          const galleryInserts = [];
+
+          for (let i = 0; i < gFiles.length; i++) {
+            const gFile = gFiles[i];
+            const gExt = gFile.name.split('.').pop();
+            const gFileName = `gallery/${targetPropId}_${Date.now()}_${i}.${gExt}`;
+
+            const { data: gUploadData } = await supabase.storage
+              .from('property-images')
+              .upload(gFileName, gFile, { cacheControl: '3600', upsert: true });
+
+            let gPublicUrl = null;
+            if (gUploadData) {
+              const { data: pUrl } = supabase.storage
+                .from('property-images')
+                .getPublicUrl(gFileName);
+              gPublicUrl = pUrl.publicUrl;
+            } else {
+              gPublicUrl = await new Promise((res) => {
+                const r = new FileReader();
+                r.onloadend = () => res(r.result);
+                r.readAsDataURL(gFile);
+              });
+            }
+
+            if (gPublicUrl) {
+              galleryInserts.push({
+                property_id: targetPropId,
+                image_url: gPublicUrl,
+                display_order: i + 1
+              });
+            }
+          }
+
+          if (galleryInserts.length > 0) {
+            await supabase.from('property_images').insert(galleryInserts);
+          }
+
+          if (galleryContainer) {
+            galleryContainer.innerHTML = `
+              <i class="fas fa-images file-upload-icon"></i>
+              <span class="file-upload-text" id="gallery-upload-label">Subir imágenes para galería (Máximo 5)</span>
             `;
           }
         }
