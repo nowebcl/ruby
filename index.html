@@ -6,10 +6,17 @@
   <title>Ruby Figueroa | Agente Inmobiliario</title>
   <meta name="description" content="Encuentra la propiedad de tus sueños con Ruby Figueroa, tu agente inmobiliario de confianza. Propiedades exclusivas, ventas y arriendos en Santiago de Chile." />
   
+  <!-- Performance Preconnect & Resource Hints -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
+  <link rel="preload" as="image" href="/hero-bg.webp" type="image/webp" fetchpriority="high" />
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/logo.png" />
   
-  <!-- Font Awesome for Icons -->
+  <!-- Font Awesome for Icons (Asynchronously Loaded) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   
   <link rel="stylesheet" href="./style.css" />
@@ -20,7 +27,10 @@
   <nav class="navbar" id="navbar">
     <div class="nav-container">
       <a href="#" class="logo">
-        <img src="/logonegro.png" alt="Ruby Figueroa Logo" />
+        <picture>
+          <source srcset="/logonegro.webp" type="image/webp" />
+          <img src="/logonegro.png" alt="Ruby Figueroa Logo" width="180" height="50" fetchpriority="high" decoding="async" />
+        </picture>
       </a>
       
       <div class="mobile-toggle" id="mobile-toggle" aria-label="Menú">
@@ -39,15 +49,20 @@
     </div>
   </nav>
 
-  <!-- Hero Section (Video Background) -->
+  <!-- Hero Section (Optimized Background & Deferred Video) -->
   <header class="hero">
-    <video class="hero-video-bg" autoplay loop muted playsinline poster="/hero-bg.jpg">
-      <source src="/fondo.mp4" type="video/mp4" />
-    </video>
+    <picture class="hero-picture-bg">
+      <source srcset="/hero-bg.webp" type="image/webp" />
+      <img src="/hero-bg.jpg" alt="Ruby Figueroa Hero Background" class="hero-img-bg" fetchpriority="high" decoding="async" />
+    </picture>
+    <video class="hero-video-bg" loop muted playsinline poster="/hero-bg.webp" id="hero-video" data-src="/fondo.mp4"></video>
     <div class="hero-overlay"></div>
     <div class="hero-content container">
       <div class="hero-logo-wrapper">
-        <img src="/logo.png" alt="RF Logo" class="hero-brand-logo" />
+        <picture>
+          <source srcset="/logo.webp" type="image/webp" />
+          <img src="/logo.png" alt="RF Logo" class="hero-brand-logo" width="120" height="120" fetchpriority="high" decoding="async" />
+        </picture>
       </div>
       <h1 class="hero-title">Ruby Figueroa</h1>
       <div class="hero-subtitle">R E A L T Y</div>
@@ -65,7 +80,10 @@
       <div class="about-me-grid">
         <div class="about-me-photo-container">
           <div class="about-me-photo-wrapper">
-            <img src="/ruby-figueroa.jpg" alt="Ruby Figueroa - Agente Inmobiliario" class="about-me-photo" />
+            <picture>
+              <source srcset="/ruby-figueroa.webp" type="image/webp" />
+              <img src="/ruby-figueroa.jpg" alt="Ruby Figueroa - Agente Inmobiliario" class="about-me-photo" loading="lazy" decoding="async" width="800" height="1067" />
+            </picture>
             <div class="photo-reference-overlay">
               <span>Foto referencia</span>
             </div>
@@ -157,7 +175,10 @@
         <!-- Left Side: Agent Info -->
         <div class="contact-agent-info">
           <div class="contact-photo-wrapper">
-            <img src="/ruby-contact.jpg" alt="Ruby Figueroa - Contacto" class="contact-photo" />
+            <picture>
+              <source srcset="/ruby-contact.webp" type="image/webp" />
+              <img src="/ruby-contact.jpg" alt="Ruby Figueroa - Contacto" class="contact-photo" loading="lazy" decoding="async" width="800" height="1067" />
+            </picture>
             <div class="photo-reference-overlay">
               <span>Foto referencia</span>
             </div>
@@ -222,7 +243,10 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="/logo.png" alt="Ruby Figueroa Logo" class="footer-logo" />
+          <picture>
+            <source srcset="/logo.webp" type="image/webp" />
+            <img src="/logo.png" alt="Ruby Figueroa Logo" class="footer-logo" loading="lazy" decoding="async" width="120" height="120" />
+          </picture>
           <p>Tu aliado estratégico en el mercado inmobiliario. Brindamos asesoría integral de primer nivel para tus inversiones y proyectos de vida.</p>
           <div class="social-links">
             <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -274,6 +298,9 @@
       
       <div class="footer-bottom">
         <p>&copy; 2026 Ruby Figueroa Agente Inmobiliario. Todos los derechos reservados. | Diseñado por <a href="https://www.noweb.cl" target="_blank" rel="noopener noreferrer" class="noweb-link">NOWEB LABS</a></p>
+        <div class="footer-admin-link-wrapper">
+          <a href="/panel.html" class="footer-admin-link"><i class="fas fa-lock"></i> Acceso Administrador</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -282,169 +309,6 @@
   <a href="https://wa.me/56998475174" target="_blank" class="floating-whatsapp-btn" aria-label="Enviar WhatsApp a Ruby Figueroa" title="Chatear por WhatsApp">
     <i class="fab fa-whatsapp"></i>
   </a>
-
-  <!-- Admin Modal (Supabase Management) -->
-  <div id="admin-modal" class="modal-overlay" style="display: none;">
-    <div class="modal-card">
-      <span class="modal-close" id="close-admin-modal">&times;</span>
-      
-      <!-- Login Section -->
-      <div id="admin-login-section">
-        <h2><i class="fas fa-lock"></i> Acceso Administrador</h2>
-        <p>Inicia sesión con tu cuenta de Supabase para administrar las propiedades.</p>
-        <form id="admin-login-form" style="margin-top: 1.5rem;">
-          <div class="form-group" style="margin-bottom: 1rem;">
-            <label for="admin-email">Correo Electrónico Admin</label>
-            <input type="email" id="admin-email" class="form-input" placeholder="admin@rubyfigueroa.cl" required />
-          </div>
-          <div class="form-group" style="margin-bottom: 1.5rem;">
-            <label for="admin-password">Contraseña</label>
-            <input type="password" id="admin-password" class="form-input" placeholder="••••••••" required />
-          </div>
-          <div id="admin-login-msg" style="margin-bottom: 1rem; font-size: 0.9rem;"></div>
-          <button type="submit" class="btn btn-primary" style="width: 100%;">Iniciar Sesión</button>
-        </form>
-      </div>
-
-      <!-- Dashboard Section -->
-      <div id="admin-dashboard-section" style="display: none;">
-        <div class="admin-dashboard-header">
-          <div>
-            <h2 class="admin-dashboard-title"><i class="fas fa-sliders-h"></i> Panel de Administración</h2>
-            <span class="admin-badge-logged"><i class="fas fa-check-circle"></i> Sesión activa como Admin</span>
-          </div>
-          <button id="admin-logout-btn" class="btn-admin-logout"><i class="fas fa-sign-out-alt"></i> Salir</button>
-        </div>
-
-        <!-- Admin Navigation Tabs -->
-        <div class="admin-tabs-bar">
-          <button id="tab-btn-properties" class="admin-tab-btn active"><i class="fas fa-home"></i> Propiedades</button>
-          <button id="tab-btn-leads" class="admin-tab-btn"><i class="fas fa-envelope"></i> Mensajes de Contacto <span id="leads-count-badge" class="leads-badge">0</span></button>
-        </div>
-
-        <!-- TAB 1: PROPIEDADES -->
-        <div id="admin-tab-properties" class="admin-tab-content active">
-          <!-- Add Property Form (Accordion / Collapsible) -->
-          <details class="admin-add-card" open>
-            <summary class="admin-add-summary"><i class="fas fa-plus-circle"></i> Publicar Nueva Propiedad</summary>
-            <form id="add-property-form" class="admin-form-grid">
-              <div class="form-group span-2">
-                <label for="prop-title">Título del Inmueble *</label>
-                <input type="text" id="prop-title" class="form-input" placeholder="Ej: Espectacular Casa en Condominio con Vista Panorámica" required />
-              </div>
-              
-              <div class="form-group">
-                <label for="prop-code">Código de Referencia</label>
-                <input type="text" id="prop-code" class="form-input" placeholder="Ej: RF-108" />
-              </div>
-              
-              <div class="form-group">
-                <label for="prop-commune">Comuna *</label>
-                <input type="text" id="prop-commune" class="form-input" placeholder="Ej: Las Condes, Lo Barnechea, Vitacura..." required />
-              </div>
-
-              <div class="form-group">
-                <label for="prop-operation">Operación *</label>
-                <select id="prop-operation" class="form-input">
-                  <option value="venta">Venta</option>
-                  <option value="arriendo">Arriendo</option>
-                  <option value="arriendo_temporal">Arriendo Temporal</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="prop-type">Tipo de Propiedad *</label>
-                <select id="prop-type" class="form-input">
-                  <option value="departamento">Departamento</option>
-                  <option value="casa">Casa</option>
-                  <option value="oficina">Oficina</option>
-                  <option value="local">Local Comercial</option>
-                  <option value="terreno">Terreno / Parcela</option>
-                  <option value="bodega">Bodega</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="prop-price">Valor *</label>
-                <input type="number" step="0.01" id="prop-price" class="form-input" placeholder="Ej: 14500" required />
-              </div>
-
-              <div class="form-group">
-                <label for="prop-currency">Moneda *</label>
-                <select id="prop-currency" class="form-input">
-                  <option value="UF">UF (Unidad de Fomento)</option>
-                  <option value="CLP">CLP ($ Pesos Chilenos)</option>
-                  <option value="USD">USD ($ Dólares)</option>
-                </select>
-              </div>
-
-              <div class="form-group">
-                <label for="prop-bedrooms"><i class="fas fa-bed"></i> Dormitorios</label>
-                <input type="number" id="prop-bedrooms" class="form-input" value="3" min="0" />
-              </div>
-
-              <div class="form-group">
-                <label for="prop-bathrooms"><i class="fas fa-bath"></i> Baños</label>
-                <input type="number" id="prop-bathrooms" class="form-input" value="2" min="0" />
-              </div>
-
-              <div class="form-group span-2">
-                <label for="prop-area"><i class="fas fa-vector-square"></i> Superficie Útil ($m^2$)</label>
-                <input type="number" id="prop-area" class="form-input" placeholder="Ej: 140" />
-              </div>
-
-              <!-- Subir Imagen Local -->
-              <div class="form-group span-2">
-                <label for="prop-image-file"><i class="fas fa-cloud-upload-alt"></i> Imagen Principal (Subir archivo local) *</label>
-                <div class="file-upload-box">
-                  <input type="file" id="prop-image-file" class="file-upload-input" accept="image/*" required />
-                  <div class="file-upload-content" id="upload-preview-container">
-                    <i class="fas fa-image file-upload-icon"></i>
-                    <span class="file-upload-text" id="file-upload-label">Haz clic o arrastra una foto aquí</span>
-                  </div>
-                </div>
-              </div>
-
-              <input type="hidden" id="editing-property-id" value="" />
-
-              <div id="add-property-msg" class="span-2 admin-status-msg"></div>
-              
-              <div class="span-2" style="display: flex; gap: 0.8rem;">
-                <button type="submit" class="btn btn-primary btn-submit-publish" style="flex: 1;">
-                  <i class="fas fa-paper-plane"></i> <span id="submit-btn-text">Publicar</span>
-                </button>
-                <button type="button" id="cancel-edit-btn" class="btn-cancel-edit" style="display: none;">
-                  <i class="fas fa-times"></i> Cancelar Edición
-                </button>
-              </div>
-            </form>
-          </details>
-
-          <!-- Listing Section -->
-          <div class="admin-listing-header">
-            <h3><i class="fas fa-list"></i> Propiedades Publicadas</h3>
-            <input type="text" id="admin-search-input" class="admin-search-input" placeholder="🔍 Buscar por título o comuna..." />
-          </div>
-
-          <div id="admin-properties-list-container" class="admin-properties-cards-list">
-            <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Cargando lista de propiedades...</div>
-          </div>
-        </div>
-
-        <!-- TAB 2: MENSAJES DE CONTACTO -->
-        <div id="admin-tab-leads" class="admin-tab-content" style="display: none;">
-          <div class="admin-listing-header">
-            <h3><i class="fas fa-inbox"></i> Mensajes Recibidos de Clientes</h3>
-            <button id="refresh-leads-btn" class="btn-refresh-leads"><i class="fas fa-sync-alt"></i> Actualizar Mensajes</button>
-          </div>
-
-          <div id="admin-leads-list-container" class="admin-leads-cards-list">
-            <div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i> Cargando mensajes de contacto...</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <script type="module" src="./main.js"></script>
 </body>
