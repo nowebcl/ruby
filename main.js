@@ -258,31 +258,20 @@ function setupContactForm() {
   });
 }
 
-// Carga diferida inteligente del video de fondo (Evita ralentizar la carga inicial)
+// Reproducción automática del video de fondo en todos los dispositivos (incluidos móviles iOS/Android)
 function setupLazyHeroVideo() {
   const video = document.getElementById('hero-video');
   if (!video) return;
 
-  // Solo cargar video en pantallas > 768px y cuando la conexión no sea lenta
-  if (window.innerWidth > 768 && !navigator.connection?.saveData) {
-    const loadVideo = () => {
-      const src = video.getAttribute('data-src');
-      if (src && !video.src) {
-        const source = document.createElement('source');
-        source.src = src;
-        source.type = 'video/mp4';
-        video.appendChild(source);
-        video.load();
-        video.play().catch(() => {});
-      }
-    };
-
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(loadVideo, { timeout: 2500 });
-    } else {
-      setTimeout(loadVideo, 1500);
+  const tryPlayVideo = () => {
+    if (video.paused) {
+      video.play().catch(() => {});
     }
-  }
+  };
+
+  tryPlayVideo();
+  document.addEventListener('touchstart', tryPlayVideo, { once: true, passive: true });
+  document.addEventListener('click', tryPlayVideo, { once: true, passive: true });
 }
 
 // Inicializar al cargar la página
