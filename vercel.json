@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/keep-alive", "destination": "/keep-alive.html" }
+  ]
+}
