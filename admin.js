@@ -133,6 +133,67 @@ function setupAdminTabs() {
   }
 }
 
+/**
+ * Redimensiona y comprime una imagen local en el navegador convirtiéndola a WebP (80% calidad, max 1200px)
+ * @param {File} file - Archivo de imagen seleccionado
+ * @param {number} maxWidth - Ancho máximo permitido (1200px)
+ * @param {number} quality - Calidad de compresión (0.80 = 80%)
+ * @returns {Promise<File>} Archivo optimizado listo para Supabase
+ */
+export async function compressAndConvertToWebP(file, maxWidth = 1200, quality = 0.8) {
+  return new Promise((resolve) => {
+    if (!file || !file.type.startsWith('image/')) {
+      return resolve(file);
+    }
+
+    const reader = new FileReader();
+    reader.onerror = () => resolve(file);
+    reader.onload = (event) => {
+      const img = new Image();
+      img.onerror = () => resolve(file);
+      img.onload = () => {
+        let width = img.width;
+        let height = img.height;
+
+        if (width > maxWidth) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, 0, 0, width, height);
+
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) return resolve(file);
+
+            const baseName = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+            const webpFileName = `${baseName.replace(/[^a-zA-Z0-9_-]/g, '_')}.webp`;
+
+            const compressedFile = new File([blob], webpFileName, {
+              type: 'image/webp',
+              lastModified: Date.now()
+            });
+
+            console.log(`📸 Compresión WebP: ${file.name} (${(file.size / 1024).toFixed(1)} KB) ➔ ${webpFileName} (${(compressedFile.size / 1024).toFixed(1)} KB)`);
+            resolve(compressedFile);
+          },
+          'image/webp',
+          quality
+        );
+      };
+      img.src = event.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 // 4. Subida de Imagen Local con Vista Previa
 function setupImageUploadPreview() {
   const fileInput = document.getElementById('prop-image-file');
@@ -140,17 +201,27 @@ function setupImageUploadPreview() {
   const uploadContainer = document.getElementById('upload-preview-container');
 
   if (fileInput) {
-    fileInput.addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (file) {
-        if (uploadLabel) uploadLabel.textContent = `Archivo seleccionado: ${file.name}`;
+    fileInput.addEventListener('change', async (e) => {
+      const rawFile = e.target.files[0];
+      if (rawFile) {
+        if (uploadLabel) uploadLabel.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Optimizando imagen (WebP 80%)...`;
+
+        const file = await compressAndConvertToWebP(rawFile, 1200, 0.8);
+
+        const origKb = (rawFile.size / 1024).toFixed(0);
+        const compKb = (file.size / 1024).toFixed(0);
+
+        if (uploadLabel) uploadLabel.textContent = `${file.name} (${compKb} KB)`;
 
         const reader = new FileReader();
         reader.onload = (event) => {
           if (uploadContainer) {
             uploadContainer.innerHTML = `
               <img src="${event.target.result}" style="max-height: 110px; border-radius: 6px; object-fit: cover; margin-bottom: 0.5rem;" />
-              <span style="font-weight:600; color:#10b981; font-size:0.85rem;"><i class="fas fa-check-circle"></i> ${file.name}</span>
+              <span style="font-weight:600; color:#10b981; font-size:0.85rem;">
+                <i class="fas fa-check-circle"></i> ${file.name}
+                <small style="color:#64748b; font-weight:400;">(Optimizada: ${origKb} KB ➔ ${compKb} KB)</small>
+              </span>
             `;
           }
         };
@@ -164,7 +235,7 @@ function setupImageUploadPreview() {
   const galleryContainer = document.getElementById('gallery-preview-container');
 
   if (galleryInput) {
-    galleryInput.addEventListener('change', (e) => {
+    galleryInput.addEventListener('change', async (e) => {
       let files = Array.from(e.target.files);
       if (files.length > 5) {
         alert('Solo se pueden subir hasta 5 imágenes adicionales para la galería. Se considerarán las primeras 5.');
@@ -175,16 +246,18 @@ function setupImageUploadPreview() {
         galleryContainer.innerHTML = '<div style="display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center; padding: 0.5rem;"></div>';
         const innerDiv = galleryContainer.querySelector('div');
 
-        files.forEach((file) => {
+        for (const rawFile of files) {
+          const file = await compressAndConvertToWebP(rawFile, 1200, 0.8);
           const reader = new FileReader();
           reader.onload = (ev) => {
             const thumb = document.createElement('img');
             thumb.src = ev.target.result;
+            thumb.title = `${file.name} (${(file.size / 1024).toFixed(0)} KB)`;
             thumb.style.cssText = 'width:55px; height:55px; border-radius:6px; object-fit:cover; border:2px solid #10b981;';
             innerDiv.appendChild(thumb);
           };
           reader.readAsDataURL(file);
-        });
+        }
       }
     });
   }
@@ -215,8 +288,8 @@ function setupPropertyForm() {
       const originalBtnHTML = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.innerHTML = editingId 
-        ? '<i class="fas fa-spinner fa-spin"></i> Guardando cambios...'
-        : '<i class="fas fa-spinner fa-spin"></i> Subiendo imágenes y publicando...';
+        ? '<i class="fas fa-spinner fa-spin"></i> Optimizando y guardando cambios...'
+        : '<i class="fas fa-spinner fa-spin"></i> Optimizando WebP y publicando...';
       msg.textContent = '';
 
       try {
@@ -234,14 +307,15 @@ function setupPropertyForm() {
         let cover_image = null;
 
         if (fileInput && fileInput.files.length > 0) {
-          const file = fileInput.files[0];
-          const fileExt = file.name.split('.').pop();
-          const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}.${fileExt}`;
+          const rawFile = fileInput.files[0];
+          // Optimización previa en el navegador
+          const file = await compressAndConvertToWebP(rawFile, 1200, 0.8);
+          const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 7)}.webp`;
           const filePath = `properties/${fileName}`;
 
           const { data: uploadData, error: uploadError } = await supabase.storage
             .from('property-images')
-            .upload(filePath, file, { cacheControl: '3600', upsert: true });
+            .upload(filePath, file, { contentType: 'image/webp', cacheControl: '3600', upsert: true });
 
           if (!uploadError && uploadData) {
             const { data: publicUrlData } = supabase.storage
@@ -329,19 +403,19 @@ function setupPropertyForm() {
           }
         }
 
-        // Subir galería adicional (máximo 5 imágenes)
+        // Subir galería adicional (máximo 5 imágenes optimizadas en WebP)
         if (targetPropId && galleryInput && galleryInput.files.length > 0) {
           const gFiles = Array.from(galleryInput.files).slice(0, 5);
           const galleryInserts = [];
 
           for (let i = 0; i < gFiles.length; i++) {
-            const gFile = gFiles[i];
-            const gExt = gFile.name.split('.').pop();
-            const gFileName = `gallery/${targetPropId}_${Date.now()}_${i}.${gExt}`;
+            const rawGFile = gFiles[i];
+            const gFile = await compressAndConvertToWebP(rawGFile, 1200, 0.8);
+            const gFileName = `gallery/${targetPropId}_${Date.now()}_${i}.webp`;
 
             const { data: gUploadData } = await supabase.storage
               .from('property-images')
-              .upload(gFileName, gFile, { cacheControl: '3600', upsert: true });
+              .upload(gFileName, gFile, { contentType: 'image/webp', cacheControl: '3600', upsert: true });
 
             let gPublicUrl = null;
             if (gUploadData) {
