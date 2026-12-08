@@ -195,7 +195,7 @@ async function loadPropertyDetail() {
 
           <!-- Tarjeta del Agente -->
           <div class="propiedad-agent-card">
-            <img src="/perfil.png" alt="Ruby Figueroa" class="agent-avatar" />
+            <img src="/perfil.webp" alt="Ruby Figueroa" class="agent-avatar" />
             <div class="agent-info">
               <h4>Ruby Figueroa</h4>
               <span>Agente Inmobiliario</span>
